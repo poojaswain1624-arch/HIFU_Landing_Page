@@ -1838,8 +1838,7 @@
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px;">
               <figure style="margin:0; background:var(--cream); border-radius:20px; overflow:hidden; border:1px solid rgba(168,134,92,0.28); box-shadow:var(--shadow-card);">
                 <video muted loop playsinline preload="none" style="width:100%; aspect-ratio:9/16; max-height:460px; object-fit:cover; display:block; background:var(--cocoa);">
-                  <source media="(max-width: 899px)" src="./assets/hifu-creatives/HIFU%20creatives/damini-treatment-mobile.mp4">
-                  <source src="./assets/hifu-creatives/HIFU%20creatives/Damini%20HIFU%20treatment.mp4">
+                  <source src="./assets/hifu-creatives/HIFU%20creatives/damini-treatment-mobile.mp4">
                 </video>
                 <figcaption style="padding:12px 16px; font-size:0.88rem; font-weight:600; color:var(--cocoa);">Damini · HIFU Treatment Session (Muted)</figcaption>
               </figure>
@@ -3048,11 +3047,10 @@
         const heroMuteBtn = document.getElementById("hero-mute-btn");
         const tabs = document.querySelectorAll(".hero-vid-tab");
         const videoFolder = "./assets/hifu-creatives/HIFU%20creatives/";
-        const mobileScreen = window.matchMedia("(max-width: 899px)");
         const playlist = [
-          { src: "Damini%20HIFU%20treatment.mp4", mobile: "damini-treatment-mobile.mp4", label: "Treatment Session · Damini" },
+          { src: "damini-treatment-mobile.mp4", label: "Treatment Session · Damini" },
           { src: "hifu-contouring.mp4", label: "Treatment Session · Contouring" },
-          { src: "Shelly%20mam%20HIFU%20.mp4", mobile: "shelly-mobile.mp4", label: "Patient Bite · Shelly" }
+          { src: "shelly-mobile.mp4", label: "Patient Bite · Shelly" }
         ];
         let idx = 0;
 
@@ -3061,9 +3059,9 @@
           idx = i;
           heroVid.loop = false;
           const track = playlist[i];
-          heroVid.src = videoFolder + (mobileScreen.matches && track.mobile ? track.mobile : track.src);
+          heroVid.src = videoFolder + track.src;
           heroVid.load();
-          if (heroLabel) heroLabel.textContent = playlist[i].label;
+          if (heroLabel) heroLabel.textContent = track.label;
           tabs.forEach(function (t, ti) {
             const active = ti === i;
             t.setAttribute("aria-pressed", String(active));
