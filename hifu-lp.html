@@ -121,7 +121,7 @@
     body {
       margin: 0;
       padding: 0;
-      background-color: var(--cream);
+      background-color: #FFFDF6;
       color: var(--cocoa);
       font-family: var(--font-sans);
       font-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
@@ -501,8 +501,8 @@
     .hero {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(155deg, var(--cream) 0%, var(--sand) 58%, var(--latte) 100%);
-      padding-block: clamp(16px, 2.5vw, 30px) clamp(24px, 3.2vw, 42px);
+      background: linear-gradient(155deg, #FFFDF7 0%, var(--cream) 55%, var(--sand) 100%);
+      padding-block: clamp(18px, 2.8vw, 34px) clamp(26px, 3.5vw, 44px);
     }
 
     /* Subtle diamond / lattice texture at low opacity */
@@ -511,7 +511,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.22;
+      opacity: 0.12;
       background-image:
         linear-gradient(45deg, rgba(168, 134, 92, 0.14) 25%, transparent 25%),
         linear-gradient(-45deg, rgba(168, 134, 92, 0.14) 25%, transparent 25%),
@@ -763,11 +763,11 @@
     }
 
     .section--sand {
-      background: linear-gradient(180deg, var(--cream) 0%, var(--sand) 100%);
+      background: linear-gradient(180deg, #FFFDF6 0%, var(--cream) 55%, var(--sand) 100%);
     }
 
     .section--latte {
-      background: linear-gradient(180deg, var(--sand) 0%, var(--latte) 100%);
+      background: linear-gradient(180deg, var(--cream) 0%, var(--sand) 100%);
     }
 
     /* =========================================================================
@@ -1004,19 +1004,21 @@
     }
 
     .benefit-card--sand {
-      background: linear-gradient(180deg, var(--sand) 0%, var(--latte) 100%);
+      background: linear-gradient(180deg, #FFFDF7 0%, var(--cream) 50%, var(--sand) 100%);
       color: var(--cocoa);
+      border: 1px solid rgba(168, 134, 92, 0.22);
     }
     .benefit-card--taupe {
-      background: linear-gradient(180deg, var(--latte) 0%, var(--soft-taupe) 100%);
+      background: linear-gradient(180deg, var(--cream) 0%, var(--sand) 55%, var(--latte) 100%);
       color: var(--cocoa);
+      border: 1px solid rgba(168, 134, 92, 0.24);
     }
     .benefit-card--caramel {
       background: linear-gradient(180deg, var(--soft-taupe) 0%, var(--caramel) 100%);
       color: var(--cream);
     }
     .benefit-card--cocoa {
-      background: linear-gradient(180deg, var(--caramel) 0%, var(--cocoa) 100%);
+      background: linear-gradient(180deg, var(--caramel) 0%, #5E3C1D 100%);
       color: var(--cream);
     }
 
@@ -1269,25 +1271,17 @@
     .booking-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: clamp(20px, 3.5vw, 36px);
-      align-items: stretch;
-    }
-
-    @media (min-width: 900px) {
-      .booking-grid {
-        grid-template-columns: 1.12fr 0.88fr;
-      }
+      max-width: 740px;
+      margin-inline: auto;
+      gap: 24px;
     }
 
     .form-card {
-      background: var(--cream);
-      border: 1px solid rgba(168, 134, 92, 0.32);
+      background: #FFFDF8;
+      border: 1px solid rgba(168, 134, 92, 0.3);
       border-radius: var(--radius-card-lg);
-      padding: clamp(22px, 3vw, 32px);
+      padding: clamp(22px, 3vw, 34px);
       box-shadow: var(--shadow-warm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
     }
 
     .form-grid {
@@ -1665,6 +1659,29 @@
           </div>
 
           <p class="disclaimer-text" data-i18n="disclaimer">Results vary. Treatment is advised only after dermatologist consultation.</p>
+
+          <!-- Interactive Before / After Photo Slider below Hero Headline (CLINIC TO VERIFY patient consent) -->
+          <div id="hero-ba-wrap" style="margin-top:18px; max-width:480px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+              <span style="font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--caramel-deep);">Visible Outcomes · Results vary</span>
+              <div style="display:flex; gap:6px;" role="group" aria-label="Select result case">
+                <button type="button" class="hero-ba-case-btn" data-case="1" aria-pressed="true" style="background:var(--caramel); color:var(--cream); border:none; border-radius:999px; padding:4px 12px; font-size:0.74rem; font-weight:700; cursor:pointer;">Case 1</button>
+                <button type="button" class="hero-ba-case-btn" data-case="2" aria-pressed="false" style="background:var(--sand); color:var(--cocoa); border:1px solid var(--soft-taupe); border-radius:999px; padding:4px 12px; font-size:0.74rem; font-weight:700; cursor:pointer;">Case 2</button>
+              </div>
+            </div>
+            <div class="ba-slider" style="margin-top:0; aspect-ratio:16/9; border-radius:18px; box-shadow:var(--shadow-card);" aria-label="Before and after comparison">
+              <div class="ba-layer ba-layer--before" style="padding:0;">
+                <img id="hero-ba-before-img" src="./assets/r1-before.webp" alt="Before HIFU treatment" style="width:100%; height:100%; object-fit:cover;" />
+              </div>
+              <div class="ba-layer ba-layer--after" id="hero-ba-after-layer" style="padding:0;">
+                <img id="hero-ba-after-img" src="./assets/r1-after.webp" alt="After HIFU treatment" style="width:100%; height:100%; object-fit:cover;" />
+              </div>
+              <span style="position:absolute; top:10px; left:10px; z-index:4; background:rgba(58,38,19,0.82); color:#FDF5E1; font-size:0.7rem; font-weight:700; letter-spacing:0.08em; padding:3px 10px; border-radius:999px;">BEFORE</span>
+              <span style="position:absolute; top:10px; right:10px; z-index:4; background:rgba(58,38,19,0.82); color:#FDF5E1; font-size:0.7rem; font-weight:700; letter-spacing:0.08em; padding:3px 10px; border-radius:999px;">AFTER</span>
+              <div id="hero-ba-divider" aria-hidden="true" style="position:absolute; top:0; bottom:0; left:50%; width:2px; background:#FDF5E1; box-shadow:0 0 0 1px #986837; z-index:3; pointer-events:none;"></div>
+            </div>
+            <input id="hero-ba-range" class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after photos" style="margin-top:8px;" />
+          </div>
         </div>
 
         <!-- Hero Right Column: Enlarged Treatment Video Playlist -->
@@ -2087,33 +2104,6 @@
             </div>
           </form>
         </div>
-
-        <aside class="clinic-details-card" aria-label="Clinic locations and contact">
-          <div>
-            <p class="eyebrow" style="margin-bottom:4px;" data-i18n="clinicEyebrow">BENGALURU CLINICS</p>
-            <h3 style="font-family:var(--font-display); font-size:1.35rem; margin:0 0 6px;" data-i18n="clinicHoursTitle">Open Monday to Sunday · 10 AM to 8 PM</h3>
-            <p style="margin:0; font-size:0.94rem;">
-              <strong>Phone:</strong> <a href="tel:+919538666485" data-track-call="details">+91 95386 66485</a><br />
-              <strong>Email:</strong> <a href="mailto:reachus@misskin.in">reachus@misskin.in</a>
-            </p>
-            <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:10px;">
-              <a href="tel:+919538666485" class="btn btn-secondary" style="padding:9px 18px; min-height:40px;" data-track-call="details-btn" data-i18n="callNow">Call Clinic</a>
-              <a href="https://wa.me/919886364656?text=Hi%20MissSkin%2C%20I%27d%20like%20to%20book%20a%20HIFU%20consultation." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:9px 18px; min-height:40px;" data-track-wa="details-btn" data-i18n="waNow">WhatsApp Us</a>
-            </div>
-          </div>
-
-          <ul class="branch-list">
-            <li class="branch-item">
-              <strong>Jayanagar</strong><br />
-              5th Floor, Sravanthi Plaza, 53, 16th Main Road, 4th T Block East, Pattabhirama Nagar, Jayanagar, Bengaluru, Karnataka 560041.<br />
-              <a href="https://maps.google.com/?q=Sravanthi+Plaza+16th+Main+Road+Jayanagar+4th+T+Block+Bengaluru+560041" target="_blank" rel="noopener noreferrer" class="maps-pill">Open in Google Maps ↗</a>
-            </li>
-            <!-- CLINIC TO VERIFY: Addresses and Google Maps links for RR Nagar, HRBR Layout, Sadashivanagar -->
-            <li class="branch-item"><strong>RR Nagar</strong><br />[ADDRESS TO VERIFY] · [MAPS LINK TO VERIFY]</li>
-            <li class="branch-item"><strong>HRBR Layout</strong><br />[ADDRESS TO VERIFY] · [MAPS LINK TO VERIFY]</li>
-            <li class="branch-item"><strong>Sadashivanagar</strong><br />[ADDRESS TO VERIFY] · [MAPS LINK TO VERIFY]</li>
-          </ul>
-        </aside>
       </div>
     </section>
 
@@ -3315,6 +3305,40 @@
             });
           }, { threshold: 0.12 });
           revealTargets.forEach(function (el) { ro.observe(el); });
+        }
+      })();
+
+      /* --- Module: Hero Before / After Photo Slider --- */
+      (function () {
+        const range = document.getElementById("hero-ba-range");
+        const afterLayer = document.getElementById("hero-ba-after-layer");
+        const divider = document.getElementById("hero-ba-divider");
+        const beforeImg = document.getElementById("hero-ba-before-img");
+        const afterImg = document.getElementById("hero-ba-after-img");
+        const cases = {
+          "1": { before: "./assets/r1-before.webp", after: "./assets/r1-after.webp" },
+          "2": { before: "./assets/r2-before.webp", after: "./assets/r2-after.webp" }
+        };
+        document.querySelectorAll(".hero-ba-case-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const c = btn.getAttribute("data-case");
+            if (!cases[c] || !beforeImg || !afterImg) return;
+            beforeImg.src = cases[c].before;
+            afterImg.src = cases[c].after;
+            document.querySelectorAll(".hero-ba-case-btn").forEach(function (b) {
+              const active = b === btn;
+              b.setAttribute("aria-pressed", String(active));
+              b.style.background = active ? "var(--caramel)" : "var(--sand)";
+              b.style.color = active ? "var(--cream)" : "var(--cocoa)";
+              b.style.border = active ? "none" : "1px solid var(--soft-taupe)";
+            });
+          });
+        });
+        if (range && afterLayer) {
+          range.addEventListener("input", function () {
+            afterLayer.style.clipPath = "inset(0 0 0 " + range.value + "%)";
+            if (divider) divider.style.left = range.value + "%";
+          });
         }
       })();
 
