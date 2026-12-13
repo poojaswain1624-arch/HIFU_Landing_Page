@@ -1534,11 +1534,6 @@
       cursor: pointer;
     }
 
-    .sticky-bar-btn--primary {
-      background: var(--cream);
-      color: var(--cocoa);
-      border-color: var(--cream);
-    }
 
     @media (min-width: 900px) {
       .sticky-mobile-bar {
@@ -1546,22 +1541,6 @@
       }
     }
 
-    .mobile-other-menu {
-      position: fixed;
-      left: 12px;
-      right: 12px;
-      bottom: calc(70px + env(safe-area-inset-bottom, 0px));
-      z-index: 86;
-      background: var(--cocoa);
-      color: var(--cream);
-      border: 1px solid var(--soft-taupe);
-      border-radius: 18px;
-      padding: 14px;
-      box-shadow: var(--shadow-warm);
-      display: grid;
-      gap: 8px;
-    }
-    .mobile-other-menu[hidden] { display: none; }
 
     @media (max-width: 899px) {
       html {
@@ -1574,13 +1553,8 @@
       .logo-slot--header { height: 48px; }
       .header-inner .logo-descriptor { display: none; }
       .lang-btn, .hero-vid-tab, #hero-mute-btn, #bite-mute-btn,
-      .mobile-other-menu a { min-height: 44px; }
+      .sticky-bar-btn { min-height: 44px; }
       .lang-btn { min-width: 44px; }
-      .mobile-other-menu {
-        max-height: calc(100dvh - 90px - env(safe-area-inset-bottom, 0px));
-        overflow-y: auto;
-        overscroll-behavior: contain;
-      }
       .site-footer { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
       .hero-grid, .hero-right-col, .booking-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -1588,6 +1562,8 @@
       .field select, .field input { min-width: 0; }
       .section-title, .hero-h1, .btn { overflow-wrap: anywhere; }
       .btn { text-align: center; }
+      .hero-video-card .video-frame-crop { aspect-ratio: 4 / 5; }
+      #hero-video-player { object-fit: contain; }
       .hero-video-caption {
         flex-direction: column;
         align-items: stretch;
@@ -2200,10 +2176,7 @@
   <div class="sticky-mobile-bar" id="sticky-mobile-bar" role="region" aria-label="Quick actions">
     <a href="tel:+919538666485" class="sticky-bar-btn" data-track-call="sticky" data-i18n="stickyCall">Call</a>
     <a href="https://wa.me/919886364656?text=Hi%20MissSkin%2C%20I%27d%20like%20to%20book%20a%20HIFU%20consultation." target="_blank" rel="noopener noreferrer" class="sticky-bar-btn" data-track-wa="sticky">WhatsApp</a>
-    <a href="#book" class="sticky-bar-btn sticky-bar-btn--primary" data-i18n="stickyBook">Book</a>
-    <button type="button" class="sticky-bar-btn" id="mobile-more-btn" aria-expanded="false" aria-controls="mobile-other-menu" style="flex:0.65;">More</button>
   </div>
-  <div class="mobile-other-menu" id="mobile-other-menu" hidden></div>
 
   <!-- =========================================================================
        SCRIPT: CONFIG, CLAIMS, COPY, PAGE, HERO_PRESETS, MODULES
@@ -2914,7 +2887,6 @@
       const crossSell = (function () {
         const gridEl = document.getElementById("cross-sell-grid");
         const footerRow = document.getElementById("footer-other-treatments");
-        const mobileMenu = document.getElementById("mobile-other-menu");
 
         function getMotifSvg(type) {
           if (type === "teardrop") {
@@ -2970,19 +2942,7 @@
             });
           }
 
-          if (mobileMenu) {
-            mobileMenu.innerHTML = '<strong style="font-size:0.84rem; color:var(--sand);">' + (lang === "kn" ? "ಇತರ ಚಿಕಿತ್ಸೆಗಳು" : "Other Treatments at Miss Skin") + '</strong>';
-            others.forEach(function (svc) {
-              const a = document.createElement("a");
-              a.href = attribution.appendToUrl(svc.url);
-              a.textContent = (lang === "kn" ? svc.name_kn : svc.name_en) + " · " + svc.depth;
-              a.style.cssText = "padding:8px 10px; border-radius:10px; background:rgba(253,245,225,0.08); text-decoration:none; font-weight:600; font-size:0.9rem;";
-              a.addEventListener("click", function () {
-                analytics.push("cross_sell_click", { target_service: svc.id, placement: "mobile_bar" });
-              });
-              mobileMenu.appendChild(a);
-            });
-          }
+
         }
 
         return { render };
@@ -3281,25 +3241,10 @@
       (function () {
         const bar = document.getElementById("sticky-mobile-bar");
         const bookSec = document.getElementById("book");
-        const moreBtn = document.getElementById("mobile-more-btn");
-        const moreMenu = document.getElementById("mobile-other-menu");
-
-        if (moreBtn && moreMenu) {
-          moreBtn.addEventListener("click", function () {
-            const open = moreBtn.getAttribute("aria-expanded") === "true";
-            moreBtn.setAttribute("aria-expanded", String(!open));
-            moreMenu.hidden = open;
-          });
-        }
-
         if (bar && bookSec && "IntersectionObserver" in window) {
           const io = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
               bar.classList.toggle("is-hidden", entry.isIntersecting);
-              if (entry.isIntersecting && moreMenu && moreBtn) {
-                moreMenu.hidden = true;
-                moreBtn.setAttribute("aria-expanded", "false");
-              }
             });
           }, { threshold: 0.12 });
           io.observe(bookSec);
